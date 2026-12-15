@@ -41,4 +41,4 @@ python3 drone_pricing.py
 
 - [Source Excel workbook](excel/drone_rating_model.xlsm)
 - [Python implementation](drone_pricing.py)
-- [Model formulas and Excel references](docs/model.md)
+- [Model guide](docs/model.md)
