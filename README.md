@@ -2,7 +2,7 @@
 
 A Python translation of an existing **Excel-based insurance rating model** for drones and detachable cameras. It reproduces the workbook's calculations and intermediate values, with additional scenarios for fleets where only a limited number of drones are airborne at once.
 
-The [source Excel workbook](excel/drone_rating_model.xlsm) is included for comparison. The implementation uses only the Python standard library.
+The implementation uses only the Python standard library.
 
 ## Model overview
 
