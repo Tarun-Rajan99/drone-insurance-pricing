@@ -1,20 +1,5 @@
 # Model guide
 
-## Excel reference
-
-The [source workbook](../excel/drone_rating_model.xlsm) is the reference for the base model. It is included in its original `.xlsm` format under a neutral filename. The Python implementation runs independently of Excel and does not execute workbook macros.
-
-| Excel reference | Python calculation |
-| --- | --- |
-| `Parameters!C7:C8` and `Parameters!B16:C19` | Hull and liability base rates and drone weight multipliers |
-| `Parameters!C11:C12` | Riebesell curve parameters |
-| `Model!L22:O24` | Drone hull base rate, weight adjustment, final rate and premium |
-| `Model!Q22:T24` | Liability base rate, base-layer premium, ILF and layer premium |
-| `Model!H33:I36` | Detachable-camera rates and premiums |
-| `Model!F42:G45` | Net and gross premiums by cover type and total |
-
-For the supplied example, the Python base totals reconcile to the workbook's stored results: net GBP 4,042.1148970985364 and gross GBP 5,774.449852997909. This comparison uses the saved Excel values; it does not assert a fresh recalculation of the workbook or its macros. The fleet adjustments are implemented in Python and are not part of the workbook's base output.
-
 ## Inputs and outputs
 
 A policy dictionary contains policy details, brokerage, a drone schedule and a detachable-camera schedule. Each equipment record holds its identifying inputs and calculated rating fields. Net and gross premium summaries are stored in the same dictionary.
