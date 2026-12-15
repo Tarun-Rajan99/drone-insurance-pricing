@@ -1,6 +1,14 @@
-# Drone Insurance Pricing
+# Drone Insurance Pricing — Excel to Python
 
-A Python exposure-rating model for drone fleets and detachable cameras. It calculates hull and third-party liability premiums, applies fleet adjustments and returns a breakdown of inputs, intermediate calculations and final premiums.
+This project translates an existing **Excel-based drone insurance rating model into Python**. The aim is to reproduce the workbook's calculations and intermediate values in clear, inspectable code, then extend the base model with drone and camera fleet-pricing scenarios.
+
+The [source Excel workbook](excel/drone_rating_model.xlsm) is included so the spreadsheet formulas, parameters and example premiums can be compared directly with the Python implementation.
+
+## Excel-to-Python translation
+
+The workbook provides the base rating rules and example inputs. The Python model reproduces drone hull premiums, liability-layer factors, camera rates, and net and gross premium summaries. Each intermediate result is saved alongside the input data so the calculation can be followed from start to finish.
+
+The drone and camera fleet adjustments are additional Python scenarios built on that translated base model. The workbook contains the base calculations; these scenarios are demonstrated in the Python outputs.
 
 ## Model overview
 
@@ -70,6 +78,8 @@ The checks cover reference premiums, liability-layer factors, eligible camera ra
 ```text
 README.md
 drone_pricing.py
+excel/
+    drone_rating_model.xlsm
 docs/
     model.md
 tests/
