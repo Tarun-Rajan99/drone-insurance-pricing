@@ -1,35 +1,44 @@
 # Drone Insurance Pricing — Excel to Python
 
-I translated an existing **Excel-based drone insurance rating model into Python**, reproducing its formulas, intermediate calculations and premium summaries. The project demonstrates how I took spreadsheet-based business logic and organised it into clear Python functions.
+A Python translation of an existing **Excel-based insurance rating model** for drones and detachable cameras. It reproduces the workbook's calculations and intermediate values, with additional scenarios for fleets where only a limited number of drones are airborne at once.
 
-## Starting point
+The [source Excel workbook](excel/drone_rating_model.xlsm) is included for comparison. The implementation uses only the Python standard library.
 
-The [Excel workbook](excel/drone_rating_model.xlsm) contains a simplified rating model for drones and detachable cameras. It provides the example inputs, rating parameters and formulas used as the reference for the Python translation.
-
-## What I did
-
-- Traced the spreadsheet formulas and their dependencies, from equipment values and rating factors through to the final premiums.
-- Translated the calculations into Python functions for drone hull cover, liability cover, cameras and premium summaries.
-- Stored inputs, intermediate values and outputs in one structured dictionary, making each calculation easy to follow.
-- Added input validation and two fleet-pricing scenarios based on the maximum number of drones airborne at once.
-- Reconciled the Python base calculations against the workbook's saved results.
-
-The implementation uses only the Python standard library.
-
-## How the model works
+## Model overview
 
 - **Drone hull cover:** equipment value multiplied by a base rate and a weight-category adjustment.
-- **Third-party liability:** a base-layer premium adjusted for the selected liability limit and excess using a Riebesell curve.
+- **Third-party liability:** a base-layer premium adjusted for the selected limit and excess using a Riebesell curve.
 - **Camera hull cover:** the highest hull rate among drones that support detachable cameras.
-- **Fleet scenarios:** full premiums for the highest-ranked airborne exposures, with fixed premiums for the remaining equipment when the relevant adjustment applies.
 - **Brokerage:** convert net premiums to gross premiums using `gross = net / (1 - brokerage)`.
 
-## Outcome
+Inputs, intermediate calculations and final premiums are stored together in a structured dictionary, so the pricing calculation can be followed from start to finish.
 
-The Python implementation reproduces the workbook's base calculations and adds separate drone, camera and combined fleet scenarios. Intermediate results are retained alongside the inputs, allowing the spreadsheet and Python calculations to be compared directly.
+## Fleet scenarios
+
+- **Drone adjustment:** retain full premiums for the highest-premium n drones and charge a fixed GBP 150 for each remaining drone.
+- **Camera adjustment:** when cameras outnumber drones, retain full premiums for the n highest-value cameras and charge GBP 50 for each remaining camera.
+
+Here, n is the maximum number of drones airborne simultaneously. The scenarios can be applied individually or together.
+
+## Example results
+
+The example contains three drones, four cameras and a maximum of two drones airborne at once.
+
+| Scenario | Net premium (GBP) | Gross premium (GBP) |
+| --- | ---: | ---: |
+| Base | 4,042.11 | 5,774.45 |
+| Drone adjustment | 3,392.11 | 4,845.88 |
+| Camera adjustment | 3,890.11 | 5,557.31 |
+| Both adjustments | 3,240.11 | 4,628.74 |
+
+The base calculations match the workbook's saved results. To display the example breakdown and scenario comparison:
+
+```bash
+python3 drone_pricing.py
+```
 
 ## Project files
 
 - [Source Excel workbook](excel/drone_rating_model.xlsm)
-- [Python translation](drone_pricing.py)
-- [Calculation details and Excel references](docs/model.md)
+- [Python implementation](drone_pricing.py)
+- [Model formulas and Excel references](docs/model.md)
