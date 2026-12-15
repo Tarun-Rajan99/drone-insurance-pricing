@@ -78,6 +78,3 @@ tests/
 
 See the [model guide](docs/model.md) for formulas, assumptions and scenario rules.
 
-## Scope and provenance
-
-The pricing rules and illustrative rates follow a supplied simplified rating specification. This project presents the Python implementation, validation and scenario calculations with neutral example labels. It is a deterministic rating demonstration; it does not estimate rates from claims data or model the distribution of insured losses.
